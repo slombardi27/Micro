@@ -1,4 +1,4 @@
-// Hash SHA-256 de tu PIN (ejemplo actual corresponde a "2580")
+
 //const PIN_HASH_CORRECTO = '9c56cc51b374c3ba189210d5b6d4bf57790d351c96c47c02190ecf1e430635ab';
 const PIN_HASH_CORRECTO = 'ed946f65d2c785d90e827c5ffd879ce3b49c68d4c88013074176a7e73bc58bcf';
 const LONGITUD_PIN = 4;
