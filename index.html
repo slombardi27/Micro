@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Mi Casa</title>
+  <link rel="manifest" href="manifest.json">
+  <script src="https://unpkg.com"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #121212;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+      user-select: none;
+    }
+    .hidden { display: none !important; }
+
+    /* Pantalla de bloqueo */
+    #lockScreen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 280px;
+    }
+    .pin-dots {
+      display: flex;
+      gap: 16px;
+      margin: 25px 0 35px;
+    }
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #666;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .dot.filled { background-color: #ffb703; border-color: #ffb703; }
+    .dot.error  { background-color: #f44336; border-color: #f44336; }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      width: 100%;
+    }
+    .key {
+      background: #1e1e1e;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 76px;
+      height: 76px;
+      font-size: 1.6rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin: 0 auto;
+    }
+    .key:active { background: #333; }
+    .key-empty { background: transparent; cursor: default; }
+
+    /* Panel principal con grilla */
+    #appContent {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 420px;
+    }
+    .status {
+      font-size: 0.9rem;
+      color: #888;
+      margin-bottom: 24px;
+    }
+    .grid-controles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      width: 100%;
+    }
+    .card {
+      background: #1e1e1e;
+      padding: 20px 15px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 {
+      margin: 0 0 15px;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+    .btn-control {
+      width: 100%;
+      padding: 15px 10px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .off   { background-color: #333; color: #bbb; }
+    .on    { background-color: #ffb703; color: #121212; }
+    .pulse { background-color: #2196f3; color: #ffffff; }
+    
+    .btn-lock {
+      margin-top: 35px;
+      background: transparent;
+      border: 1px solid #333;
+      color: #888;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pantalla de PIN -->
+  <div id="lockScreen">
+    <h3>Ingresá tu PIN</h3>
+    <div class="pin-dots" id="pinDots">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+    <div class="keypad">
+      <button class="key" data-num="1">1</button>
+      <button class="key" data-num="2">2</button>
+      <button class="key" data-num="3">3</button>
+      <button class="key" data-num="4">4</button>
+      <button class="key" data-num="5">5</button>
+      <button class="key" data-num="6">6</button>
+      <button class="key" data-num="7">7</button>
+      <button class="key" data-num="8">8</button>
+      <button class="key" data-num="9">9</button>
+      <div class="key-empty"></div>
+      <button class="key" data-num="0">0</button>
+      <button class="key" id="btnBorrar">⌫</button>
+    </div>
+  </div>
+
+  <!-- Controles Domótica -->
+  <div id="appContent" class="hidden">
+    <div class="status" id="conexion">Conectando al servidor...</div>
+    <div class="grid-controles" id="contenedorDispositivos"></div>
+    <button class="btn-lock" id="btnBloquear">Bloquear pantalla</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
