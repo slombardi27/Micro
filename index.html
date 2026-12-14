@@ -1,39 +1,65 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Control ESP32-S3</title>
+  
+  <!-- Configuración PWA -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#121212">
+  
+  <!-- Soporte específico para iOS (Safari) -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Mi Casa</title>
-  <link rel="manifest" href="manifest.json">
-  <meta charset="UTF-8">
-  <title>Control ESP32-S3</title>
-  <style>
-    body { font-family: sans-serif; text-align: center; background: #121212; color: #fff; margin-top: 50px; }
-    .card { background: #1e1e1e; padding: 30px; border-radius: 12px; display: inline-block; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
-    button { padding: 15px 30px; font-size: 18px; border: none; border-radius: 8px; cursor: pointer; margin: 10px; transition: 0.2s; }
+  <meta name="apple-mobile-web-app-title" content="ESP32 Control">
+  <link rel="apple-touch-icon" href="/icon.svg">
+
+ <style>
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+      text-align: center; background: #121212; color: #fff; 
+      margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; height: 90vh;
+    }
+    .card { 
+      background: #1e1e1e; padding: 30px; border-radius: 16px; width: 100%; max-width: 350px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6); 
+    }
+    button { 
+      width: 100%; padding: 16px; font-size: 18px; font-weight: bold; border: none; 
+      border-radius: 10px; cursor: pointer; margin: 10px 0; transition: 0.2s; 
+    }
     .on { background-color: #28a745; color: white; }
     .off { background-color: #dc3545; color: white; }
-    button:active { transform: scale(0.95); }
+    button:active { transform: scale(0.97); }
   </style>
 </head>
 <body>
   <div class="card">
-    <h2>Panel ESP32-S3</h2>
-    <p>Estado actual: <strong id="estado">Desconocido</strong></p>
+    <h2>Control Hogar</h2>
+    <p>Estado: <strong id="estado">Cargando...</strong></p>
     <button class="on" onclick="cambiarEstado('on')">Encender</button>
     <button class="off" onclick="cambiarEstado('off')">Apagar</button>
   </div>
 
   <script>
+    // Registrar el Service Worker necesario para instalar como PWA
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js')
+        .then(() => console.log('Service Worker registrado'))
+        .catch(err => console.error('Error SW:', err));
+    }
+
     function cambiarEstado(accion) {
       fetch('/' + accion)
         .then(response => response.text())
         .then(data => {
           document.getElementById('estado').innerText = data;
+        })
+        .catch(() => {
+          document.getElementById('estado').innerText = "Sin conexión";
         });
     }
-    // Consultar estado inicial al cargar
     //window.onload = () => cambiarEstado('status');
   </script>
 </body>
