@@ -1,0 +1,36 @@
+<!DOCTYPE HTML>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control ESP32-S3</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; background: #121212; color: #fff; margin-top: 50px; }
+    .card { background: #1e1e1e; padding: 30px; border-radius: 12px; display: inline-block; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+    button { padding: 15px 30px; font-size: 18px; border: none; border-radius: 8px; cursor: pointer; margin: 10px; transition: 0.2s; }
+    .on { background-color: #28a745; color: white; }
+    .off { background-color: #dc3545; color: white; }
+    button:active { transform: scale(0.95); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Panel ESP32-S3</h2>
+    <p>Estado actual: <strong id="estado">Desconocido</strong></p>
+    <button class="on" onclick="cambiarEstado('on')">Encender</button>
+    <button class="off" onclick="cambiarEstado('off')">Apagar</button>
+  </div>
+
+  <script>
+    function cambiarEstado(accion) {
+      fetch('/' + accion)
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById('estado').innerText = data;
+        });
+    }
+    // Consultar estado inicial al cargar
+    window.onload = () => cambiarEstado('status');
+  </script>
+</body>
+</html>
